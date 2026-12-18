@@ -1,0 +1,35 @@
+{
+  "ledger": "starter",
+  "params": {
+    "order_id": {
+      "type": "str",
+      "description": "the order's id, made when it is placed",
+      "identity": true
+    },
+    "amount": {
+      "type": "decimal",
+      "description": "the order's total, in US dollars"
+    }
+  },
+  "events": [
+    {
+      "name": "order",
+      "message": "Order {order_id} placed for {amount}",
+      "params": ["order_id", "amount"],
+      "span": {
+        "timeout": "10s"
+      },
+      "validate": "amount > 0"
+    }
+  ],
+  "components": [
+    {
+      "name": "worker",
+      "paths": ["src"],
+      "languages": ["typescript"],
+      "init": ["src/index.ts"],
+      "version": "package.json: version",
+      "instrumented": true
+    }
+  ]
+}
